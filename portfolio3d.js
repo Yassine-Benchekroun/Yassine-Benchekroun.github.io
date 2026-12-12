@@ -151,7 +151,7 @@ const translations = {
         recruiter_langs_label: "Languages",
         recruiter_langs_value: "Arabic, English, French, Spanish",
         recruiter_avail_label: "Availability",
-        recruiter_avail_value: "July 2026",
+        recruiter_avail_value: "July 2027",
 
         stat_location_label: "Location",
         stat_location_value: "Fez, Morocco",
@@ -226,7 +226,7 @@ const translations = {
 
         section_contact: "Get In Touch",
         contact_header: "Let's Connect",
-        contact_internship: "Seeking a one-month internship starting July 2026. I am a third-year AI Engineering student at UEMF with a solid foundation in Machine Learning and proficiency in Python, Java, and C++. I am particularly interested in developing end-to-end applications, managing and analyzing data, and integrating intelligent models into practical, real-world solutions.",
+        contact_internship: "Seeking a 2–3 month internship starting July 2027. I am a third-year AI Engineering student at UEMF with a solid foundation in Machine Learning and proficiency in Python, Java, and C++. I am particularly interested in developing end-to-end applications, managing and analyzing data, and integrating intelligent models into practical, real-world solutions.",
         cv_en: "Download CV (EN)",
         cv_fr: "Download CV (FR)",
         contact_email: "Email",
@@ -259,7 +259,7 @@ const translations = {
         recruiter_langs_label: "Langues",
         recruiter_langs_value: "Arabe, Anglais, Français, Espagnol",
         recruiter_avail_label: "Disponibilité",
-        recruiter_avail_value: "Juillet 2026",
+        recruiter_avail_value: "Juillet 2027",
 
         stat_location_label: "Localisation",
         stat_location_value: "Fès, Maroc",
@@ -334,7 +334,7 @@ const translations = {
 
         section_contact: "Contact",
         contact_header: "Connectons-nous",
-        contact_internship: "Je recherche un stage d’un mois à partir de juillet 2026. Je suis étudiant en troisième année du cycle d’ingénieur en IA à l’UEMF, avec une solide formation en apprentissage automatique et une maîtrise de Python, Java et C++. Je m’intéresse particulièrement au développement d’applications de bout en bout, à la gestion et à l’analyse de données, ainsi qu’à l’intégration de modèles intelligents dans des solutions concrètes et pratiques.",
+        contact_internship: "Je recherche un stage de 2 à 3 mois à partir de juillet 2027. Je suis étudiant en troisième année du cycle d’ingénieur en IA à l’UEMF, avec une solide formation en apprentissage automatique et une maîtrise de Python, Java et C++. Je m’intéresse particulièrement au développement d’applications de bout en bout, à la gestion et à l’analyse de données, ainsi qu’à l’intégration de modèles intelligents dans des solutions concrètes et pratiques.",
         cv_en: "Télécharger CV (EN)",
         cv_fr: "Télécharger CV (FR)",
         contact_email: "E-mail",
