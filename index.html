@@ -3,571 +3,460 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HAMDA BENCHEKROUN Yassine | AI Engineering Portfolio</title>
-    <!-- Firebase SDKs -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-    <!-- Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <link rel="stylesheet" href="portfolio3d.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Yassine Hamda Benchekroun · AI Engineering Student</title>
+    <meta name="description"
+        content="Portfolio of Yassine Hamda Benchekroun, fourth-year AI engineering student at UEMF (Fez, Morocco). Machine learning, full-stack and systems projects. Open to a 2–3 month internship from July 2027.">
+    <meta property="og:title" content="Yassine Hamda Benchekroun · AI Engineering Student">
+    <meta property="og:description"
+        content="Machine learning, full-stack and systems projects. Open to a 2–3 month internship from July 2027.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yassine-benchekroun.github.io/">
+    <meta property="og:image" content="https://yassine-benchekroun.github.io/images/thumbs/profile.webp">
+    <meta name="theme-color" content="#070B14">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E4BB8'/%3E%3Cpath d='M9 7H6v18h3M23 7h3v18h-3' stroke='white' stroke-width='2.4' fill='none'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-size='13' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+
+    <script>
+        // Runs before first paint: theme (dark by default), theme-color, motion flags
+        (function () {
+            var d = document.documentElement, s = null;
+            try { s = localStorage.getItem('theme'); } catch (e) { }
+            var theme = s === 'light' ? 'light' : 'dark';
+            d.setAttribute('data-theme', theme);
+            if (theme === 'dark') d.classList.add('is-dark');
+            document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#070B14' : '#F4F6FA';
+            d.classList.add('js');
+            var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reduce && 'IntersectionObserver' in window) d.classList.add('motion');
+            try {
+                if (sessionStorage.getItem('motionPaused') === '1') d.classList.add('motion-paused');
+                if (!reduce && !sessionStorage.getItem('introSeen')) {
+                    d.classList.add('intro');
+                    sessionStorage.setItem('introSeen', '1');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <link rel="preload" href="fonts/stix-two-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <div id="canvas-container"></div>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <div class="cursor-glow" aria-hidden="true"></div>
 
-    <!-- Live Users Badge (Top Left) -->
-    <div class="live-users-badge">
-        <span class="live-icon-wrapper">
-            <span class="live-indicator"></span>
-        </span>
-        <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-        </svg>
-        <span><span id="user-count">...</span> <span data-i18n="footer_online">Online</span></span>
-    </div>
+    <header class="site-head">
+        <div class="wrap site-head-inner">
+            <a class="brand" href="#top" aria-label="Yassine Hamda Benchekroun, back to top" data-i18n-aria="a11y_home">
+                <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <path class="bm-edge" d="M7 9 16 16M7 23 16 16M16 16 25 9M16 16 25 23M7 9 25 9" fill="none" />
+                    <circle class="bm-node" cx="7" cy="9" r="3" />
+                    <circle class="bm-node" cx="7" cy="23" r="3" />
+                    <circle class="bm-hot" cx="16" cy="16" r="3.4" />
+                    <circle class="bm-node" cx="25" cy="9" r="3" />
+                    <circle class="bm-node" cx="25" cy="23" r="3" />
+                </svg>
+                <span class="brand-name" translate="no">Yassine Hamda Benchekroun</span>
+            </a>
 
-    <!-- Timezone & Clock -->
-    <div class="timezone-badge">
-        <span class="location-label">📍 Morocco</span>
-        <span class="time-separator">|</span>
-        <span id="live-clock">--:--:--</span>
-    </div>
+            <nav class="site-nav" id="site-nav" aria-label="Main" data-i18n-aria="a11y_nav">
+                <ul>
+                    <li><a href="#about" data-i18n="nav_about">About</a></li>
+                    <li><a href="#education" data-i18n="nav_education">Education</a></li>
+                    <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+                    <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+                    <li><a href="#certifications" data-i18n="nav_certifications">Certifications</a></li>
+                    <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+                <span class="nav-indicator" aria-hidden="true"></span>
+            </nav>
 
-    <!-- Language Toggle -->
-    <button class="lang-toggle" id="langToggle" aria-label="Toggle Language">
-        <span class="lang-text">FR</span>
-    </button>
+            <div class="head-tools">
+                <button class="tool pressable" id="langToggle" type="button" aria-label="FR, passer en français">
+                    <span id="langLabel" aria-hidden="true">FR</span>
+                </button>
+                <button class="tool pressable" id="themeToggle" type="button" aria-label="Switch to light theme">
+                    <span class="theme-icons" aria-hidden="true">
+                        <svg class="icon icon-moon" viewBox="0 0 24 24">
+                            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+                        </svg>
+                        <svg class="icon icon-sun" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4" />
+                            <path
+                                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                        </svg>
+                    </span>
+                </button>
+                <button class="tool pressable menu-toggle" id="menuToggle" type="button" aria-expanded="false"
+                    aria-controls="site-nav" aria-label="Open menu">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
-        <span class="theme-icon sun-icon">☀️</span>
-        <span class="theme-icon moon-icon">🌙</span>
-    </button>
-
-    <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to Top">
-        <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="18 15 12 9 6 15"></polyline>
-        </svg>
-    </button>
-
-    <div class="content">
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#home" data-i18n="nav_home">Home</a></li>
-                <li><a href="#about" data-i18n="nav_about">About</a></li>
-                <li><a href="#studies" data-i18n="nav_education">Studies</a></li>
-                <li><a href="#certificates" data-i18n="nav_certifications">Certificates</a></li>
-                <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
-                <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
-                <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-            </ul>
-        </nav>
-
-        <section id="home">
-            <div class="section-content hero-section">
-                <div class="hero-main">
-                    <h1 data-i18n="hero_title">Artificial Intelligence Engineer to be</h1>
-                    <p class="hero-subtitle" data-i18n="hero_desc">Passionate about Full-Stack development and
-                        integrating Machine Learning into scalable web applications. Dedicated to building intelligent
-                        systems that transform complex data into seamless user experiences.</p>
-
-                    <div class="hero-quick-stats">
-                        <div class="stat">
-                            <span class="stat-label">📍 <span data-i18n="stat_location_label">Location</span></span>
-                            <span class="stat-value" data-i18n="stat_location_value">Fez, Morocco</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-label">🟢 <span data-i18n="stat_status_label">Status</span></span>
-                            <span class="stat-value" data-i18n="stat_status_value">Open to Internships</span>
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" id="top" aria-labelledby="hero-name">
+            <canvas class="hero-net" aria-hidden="true"></canvas>
+            <div class="wrap hero-inner">
+                <div class="hero-text">
+                    <p class="hero-role"><span class="status-dot" aria-hidden="true"></span><span
+                            data-i18n="hero_status">Open to a 2–3 month internship from July&nbsp;2027</span></p>
+                    <h1 class="hero-name" id="hero-name" translate="no">Yassine Hamda<br>Benchekroun</h1>
+                    <p class="hero-lede" data-i18n="hero_lede">I build machine-learning models and the software around them, from Python data pipelines to desktop applications in C++ and Java.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary has-icon-start pressable" id="heroCv"
+                            href="CV/CV_Yassine_HAMDA__BENCHEKROUN_EN%20(1).pdf" download>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />
+                            </svg>
+                            <span data-i18n="hero_cv">Download CV</span>
+                            <span class="btn-meta" data-i18n="hero_cv_meta">PDF, English</span>
+                        </a>
+                        <a class="btn btn-ghost pressable" href="#projects" data-i18n="hero_projects">See projects</a>
                     </div>
-
-                    <div class="cta-group">
-                        <a href="#projects" class="cta-button" data-i18n="hero_btn_work">View My Work</a>
-                        <a href="#contact" class="cta-button secondary" data-i18n="hero_btn_contact">Get In Touch</a>
-                    </div>
+                    <p class="hero-hint" data-i18n="hero_hint">Move your cursor over the network, or click it to send a signal through.</p>
                 </div>
+            </div>
+            <div class="wrap hero-foot">
+                <dl class="hero-facts" aria-label="Quick facts" data-i18n-aria="a11y_facts">
+                    <div>
+                        <dt data-i18n="m_uni">University</dt>
+                        <dd data-i18n="m_uni_v">UEMF, Fez</dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="m_prog">Program</dt>
+                        <dd data-i18n="m_prog_v">AI engineering, 4th year</dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="m_langs">Languages</dt>
+                        <dd data-i18n="m_langs_v">Arabic, English, French, Spanish</dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="m_avail">Available</dt>
+                        <dd data-i18n="m_avail_v">July 2027</dd>
+                    </div>
+                </dl>
+                <button class="tool pressable motion-toggle" id="motionToggle" type="button" aria-pressed="false"
+                    aria-label="Pause animation">
+                    <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 6v12M15 6v12" />
+                    </svg>
+                    <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5.5v13l10.5-6.5z" />
+                    </svg>
+                </button>
+            </div>
+        </section>
 
-                <div class="recruiter-card">
-                    <h3 data-i18n="recruiter_title">⚡ Quick Info</h3>
-                    <div class="recruiter-info-item">
-                        <span class="recruiter-label" data-i18n="recruiter_name_label">Name</span>
-                        <span class="recruiter-value">HAMDA BENCHEKROUN Yassine</span>
-                    </div>
-                    <div class="recruiter-info-item">
-                        <span class="recruiter-label" data-i18n="recruiter_uni_label">University</span>
-                        <span class="recruiter-value" data-i18n="recruiter_uni_value">UEMF (FES, Morocco)</span>
-                    </div>
-                    <div class="recruiter-info-item">
-                        <span class="recruiter-label" data-i18n="recruiter_prog_label">Program</span>
-                        <span class="recruiter-value" data-i18n="recruiter_prog_value">AI & CS Engineering</span>
-                    </div>
-                    <div class="recruiter-info-item">
-                        <span class="recruiter-label" data-i18n="recruiter_year_label">Year</span>
-                        <span class="recruiter-value" data-i18n="recruiter_year_value">3rd year in AI</span>
-                    </div>
-                    <div class="recruiter-info-item">
-                        <span class="recruiter-label" data-i18n="recruiter_langs_label">Languages</span>
-                        <span class="recruiter-value" data-i18n="recruiter_langs_value">Arabic, English, French,
-                            Spanish</span>
-                    </div>
-                    <div class="recruiter-info-item">
-                        <span class="recruiter-label" data-i18n="recruiter_avail_label">Availability</span>
-                        <span class="recruiter-value" data-i18n="recruiter_avail_value">July 2027</span>
-                    </div>
+        <!-- Tech strip -->
+        <div class="stack-strip" role="region" aria-label="Tools I work with" data-i18n-aria="a11y_stack">
+            <div class="stack-track">
+                <ul class="stack-list" translate="no">
+                    <li>Python</li><li>Java</li><li>C++</li><li>Scikit-learn</li><li>Pandas</li><li>NumPy</li><li>SymPy</li><li>SQL</li><li>PL/SQL</li><li>R</li><li>MATLAB</li><li>SFML</li><li>Arduino</li><li>Wireshark</li><li>Kali Linux</li><li>Scapy</li><li>Git</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+                </ul>
+                <ul class="stack-list" aria-hidden="true" translate="no">
+                    <li>Python</li><li>Java</li><li>C++</li><li>Scikit-learn</li><li>Pandas</li><li>NumPy</li><li>SymPy</li><li>SQL</li><li>PL/SQL</li><li>R</li><li>MATLAB</li><li>SFML</li><li>Arduino</li><li>Wireshark</li><li>Kali Linux</li><li>Scapy</li><li>Git</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- About -->
+        <section class="section wrap" id="about" aria-labelledby="about-title">
+            <h2 class="section-title" id="about-title" data-reveal data-i18n="about_title">About</h2>
+            <div class="about">
+                <figure class="portrait" data-reveal>
+                    <img src="images/thumbs/profile.webp" width="720" height="922"
+                        alt="Portrait of Yassine Hamda Benchekroun" data-i18n-alt="a11y_portrait" loading="lazy"
+                        decoding="async">
+                </figure>
+                <div class="about-body prose" data-reveal-group>
+                    <p class="about-lead" data-i18n="about_lead">From mathematics to machine learning.</p>
+                    <p data-i18n="about_p1">I’m a fourth-year AI engineering student at UEMF with a solid base in machine learning. I work mainly in Python, Java and C++, and I like connecting models to back-end systems and full-stack applications so they become practical, usable tools.</p>
+                    <p data-i18n="about_p2">I’m drawn to cybersecurity, robotics and strategy games, and I bring a mathematical habit of mind to every problem. I’m familiar with common web vulnerabilities such as SQL injection, phishing and whaling.</p>
+                    <p data-i18n="about_p3">I work independently and analytically, adapt quickly in team projects, and focus on turning theory into working software.</p>
+
+                    <dl class="facts" data-reveal>
+                        <div>
+                            <dt data-i18n="fact_years">Years writing code</dt>
+                            <dd data-count="4" data-suffix="+">4+</dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="fact_projects">Projects shipped</dt>
+                            <dd id="factProjects" data-count="6">6</dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="fact_certs">Certifications</dt>
+                            <dd id="factCerts" data-count="5">5</dd>
+                        </div>
+                    </dl>
                 </div>
             </div>
         </section>
 
+        <!-- Education -->
+        <section class="section wrap" id="education" aria-labelledby="edu-title">
+            <h2 class="section-title" id="edu-title" data-reveal data-i18n="edu_title">Education</h2>
+            <ol class="timeline" data-reveal-group>
+                <li class="tl-item">
+                    <p class="tl-date"><span data-i18n="edu1_date">Sep 2025 – present</span></p>
+                    <div class="tl-body">
+                        <h3 data-i18n="edu1_title">Engineering degree in Artificial Intelligence</h3>
+                        <p class="tl-org" data-i18n="edu_uemf">Euro-Mediterranean University of Fez (UEMF)</p>
+                        <p data-i18n="edu1_desc">Advanced machine learning, deep learning and intelligent systems.</p>
+                        <p class="tl-note" data-i18n="edu1_course">Coursework: linear algebra, calculus, data structures and algorithms, object-oriented programming (Java, C, C++, Python), machine learning fundamentals, database systems (SQL), software engineering (UML).</p>
+                    </div>
+                </li>
+                <li class="tl-item">
+                    <p class="tl-date"><span data-i18n="edu2_date">Sep 2023 – Jun 2025</span></p>
+                    <div class="tl-body">
+                        <h3 data-i18n="edu2_title">Integrated preparatory classes</h3>
+                        <p class="tl-org" data-i18n="edu_uemf">Euro-Mediterranean University of Fez (UEMF)</p>
+                        <p data-i18n="edu2_desc">Intensive mathematics, physics and computer science ahead of the engineering cycle.</p>
+                    </div>
+                </li>
+                <li class="tl-item">
+                    <p class="tl-date"><span data-i18n="edu3_date">Sep 2022 – Jul 2023</span></p>
+                    <div class="tl-body">
+                        <h3 data-i18n="edu3_title">Baccalaureate in Mathematical Sciences (Option B)</h3>
+                        <p class="tl-org" data-i18n="edu3_org">High school</p>
+                        <p data-i18n="edu3_desc">Strong theoretical grounding in mathematics and engineering sciences.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
 
-        <section id="about">
-            <div class="section-content">
-                <div class="section-tag" data-i18n="section_about">About Me</div>
-                <h2 data-i18n="about_header">My Journey</h2>
-                <p class="section-subheader" data-i18n="about_subheader"
-                    style="color: var(--text-muted); margin-top: -20px; margin-bottom: 30px;"></p>
-                <div class="about-grid">
-                    <div class="about-image">
-                        <img src="images/profile.jpeg" alt="Profile Picture">
-                    </div>
-                    <div class="about-text">
-                        <p data-i18n="about_p1">As a 3rd-year AI Engineering student at UEMF, I specialize in building
-                            end-to-end applications using Python, Java, and C++, combining a strong foundation in
-                            Machine
-                            Learning with modern Full-Stack development.</p>
-                        <p data-i18n="about_p2">Driven by interests in cybersecurity, robotics, and strategy games, I
-                            combine technical curiosity with a strong mathematical foundation to solve complex problems.
-                        </p>
-                        <p data-i18n="about_p3">Highly autonomous and analytical, I bring adaptability and rigor to
-                            collaborative projects, focusing on turning theoretical concepts into practical
-                            applications.
-                        </p>
-                    </div>
+        <!-- Projects -->
+        <section class="section wrap" id="projects" aria-labelledby="proj-title">
+            <div class="section-head" data-reveal-group>
+                <h2 class="section-title" id="proj-title" data-i18n="proj_title">Projects</h2>
+                <p class="section-intro" data-i18n="proj_intro">Select a project to read about the problem, the approach and what I’d improve next.</p>
+            </div>
+            <div class="projects" id="projectGrid" data-reveal-group><!-- filled by main.js --></div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section wrap" id="skills" aria-labelledby="skills-title">
+            <h2 class="section-title" id="skills-title" data-reveal data-i18n="skills_title">Skills</h2>
+            <div class="skills" data-reveal-group>
+                <div class="skill-group">
+                    <h3 data-i18n="sk_prog">Programming languages</h3>
+                    <ul translate="no">
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>C / C++</li>
+                        <li>SQL &amp; PL/SQL</li>
+                        <li>R &amp; MATLAB</li>
+                    </ul>
                 </div>
-                <div class="about-stats-container">
-                    <div class="about-stat-card">
-                        <h4 data-i18n="stat_exp_num">4+</h4>
-                        <p data-i18n="stat_exp_label">Years Coding</p>
-                    </div>
-                    <div class="about-stat-card">
-                        <h4 data-i18n="stat_proj_num">5+</h4>
-                        <p data-i18n="stat_proj_label">Projects Built</p>
-                    </div>
-                    <div class="about-stat-card">
-                        <h4 data-i18n="stat_happy_num">5</h4>
-                        <p data-i18n="stat_happy_label">Certifications</p>
-                    </div>
+                <div class="skill-group">
+                    <h3 data-i18n="sk_ai">AI &amp; machine learning</h3>
+                    <ul>
+                        <li translate="no">Scikit-learn</li>
+                        <li translate="no">Pandas &amp; NumPy</li>
+                        <li data-i18n="sk_ai_algos">Classical ML algorithms</li>
+                        <li data-i18n="sk_ai_eval">Model evaluation (ROC-AUC, F1)</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3 data-i18n="sk_sec">Cybersecurity</h3>
+                    <ul>
+                        <li translate="no">Wireshark</li>
+                        <li translate="no">Kali Linux</li>
+                        <li data-i18n="sk_sec_eh">Ethical hacking</li>
+                        <li data-i18n="sk_sec_net">Network security</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3 data-i18n="sk_se">Software engineering</h3>
+                    <ul>
+                        <li data-i18n="sk_se_ds">Data structures &amp; algorithms</li>
+                        <li data-i18n="sk_se_uml">UML design</li>
+                        <li data-i18n="sk_se_game">Game development (SFML)</li>
+                        <li data-i18n="sk_se_web">Web front end (HTML, CSS, JavaScript)</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3 data-i18n="sk_tools">Tools</h3>
+                    <ul translate="no">
+                        <li>Git &amp; GitHub</li>
+                        <li>VS Code</li>
+                        <li>Code::Blocks</li>
+                        <li>Enterprise Architect</li>
+                        <li>ProjectLibre</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3 data-i18n="sk_soft">Working style</h3>
+                    <ul>
+                        <li data-i18n="sk_soft_1">Problem solving</li>
+                        <li data-i18n="sk_soft_2">Fast learning and adaptability</li>
+                        <li data-i18n="sk_soft_3">Team collaboration</li>
+                        <li data-i18n="sk_soft_4">Time management</li>
+                        <li data-i18n="sk_soft_5">Leadership</li>
+                    </ul>
                 </div>
             </div>
-    </div>
-    </section>
+        </section>
 
-    <section id="studies">
-        <div class="section-content">
-            <div class="section-tag" data-i18n="section_education">Academic</div>
-            <h2 data-i18n="education_header">Education</h2>
-            <p class="section-subheader" data-i18n="education_subheader"
-                style="color: #aaa; margin-top: -20px; margin-bottom: 20px;"></p>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <span class="timeline-date">Sep 2025 – Present</span>
-                    <h3 data-i18n="edu_master_degree">Master's Degree in Engineering, AI</h3>
-                    <h4 data-i18n="edu_master_uni">Euro-Mediterranean University of FES (UEMF)</h4>
-                    <p data-i18n="edu_master_desc">Specializing in Advanced Machine Learning, Deep Learning, and
-                        Intelligent Systems.</p>
-                    <p data-i18n="edu_coursework" style="font-size: 0.9em; color: var(--text-muted); margin-top: 8px;">
-                        Relevant Coursework: Linear Algebra, Calculus, Data Structures & Algorithms, Object-Oriented
-                        Programming (Java/C/C++/Python), Machine Learning Fundamentals, Database Management Systems
-                        (SQL), Software Engineering (UML).</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-date">Sep 2023 – Jun 2025</span>
-                    <h3 data-i18n="edu_prep_degree">Integrated Preparatory Classes</h3>
-                    <h4 data-i18n="edu_prep_uni">Euro-Mediterranean University of FES (UEMF)</h4>
-                    <p data-i18n="edu_prep_desc">Intensive foundation in Mathematics, Physics, and Computer Science
-                        preparing for the engineering cycle.</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-date">Sep 2022 – Jul 2023</span>
-                    <h3 data-i18n="edu_bac_degree">Baccalaureate in Mathematical Sciences</h3>
-                    <h4 data-i18n="edu_bac_uni">High School</h4>
-                    <p data-i18n="edu_bac_desc">Acquisition of solid theoretical foundations in Mathematics and
-                        Engineering Sciences.</p>
-                </div>
+        <!-- Certifications -->
+        <section class="section wrap" id="certifications" aria-labelledby="cert-title">
+            <div class="section-head" data-reveal-group>
+                <h2 class="section-title" id="cert-title" data-i18n="cert_title">Certifications</h2>
+                <p class="section-intro" data-i18n="cert_intro">Select one to see the certificate and what it covered.</p>
             </div>
+            <ul class="certs" id="certList" data-reveal-group><!-- filled by main.js --></ul>
+        </section>
+
+        <!-- Contact -->
+        <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
+            <h2 class="section-title" id="contact-title" data-reveal data-i18n="contact_title">Contact</h2>
+            <div class="contact-body" data-reveal-group>
+                <p class="contact-lede" data-i18n="contact_lede">I’m looking for a 2–3 month internship starting July 2027, ideally building end-to-end applications, working with data, or putting machine learning models into real products.</p>
+
+                <div class="email-row">
+                    <a class="contact-email" href="mailto:yassine.hamdabenchekroun@eidia.ueuromed.org"
+                        translate="no">yassine.hamdabenchekroun<wbr>@eidia.ueuromed.org</a>
+                    <button class="copy-btn pressable" id="copyEmail" type="button" aria-label="Copy email address"
+                        hidden>
+                        <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="9" y="9" width="11" height="11" rx="2" />
+                            <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+                        </svg>
+                        <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12.5l4.5 4.5L19 7.5" />
+                        </svg>
+                    </button>
+                    <span class="sr-only" id="copyStatus" role="status" aria-live="polite"></span>
+                </div>
+
+                <ul class="contact-links">
+                    <li>
+                        <a class="pressable" href="https://www.linkedin.com/in/yassine-hamda-benchekroun-432b55298/"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="3" />
+                                <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
+                            </svg>
+                            <span translate="no">LinkedIn</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="pressable" href="https://github.com/Yassine-Benchekroun" target="_blank"
+                            rel="noopener noreferrer">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M9 19c-4 1.2-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+                            </svg>
+                            <span translate="no">GitHub</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="pressable" href="CV/CV_Yassine_HAMDA__BENCHEKROUN_EN%20(1).pdf" download>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />
+                            </svg>
+                            <span data-i18n="cv_en">CV in English</span>
+                            <span class="link-meta">PDF</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="pressable" href="CV/CV_Yassine_HAMDA__BENCHEKROUN_FR.pdf" download>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />
+                            </svg>
+                            <span data-i18n="cv_fr">CV in French</span>
+                            <span class="link-meta">PDF</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-foot">
+        <div class="wrap site-foot-inner">
+            <p>© <span id="year">2026</span> <span translate="no">Yassine Hamda Benchekroun</span></p>
+            <p data-i18n="foot_built">Fez, Morocco. Built with HTML, CSS and JavaScript.</p>
         </div>
-    </section>
+    </footer>
 
-    <section id="certificates">
-        <div class="section-content">
-            <div class="section-tag" data-i18n="section_certs">Learning</div>
-            <h2 data-i18n="certs_header">Certifications</h2>
-            <p class="section-subheader" data-i18n="certs_subheader"
-                style="color: #aaa; margin-top: -20px; margin-bottom: 20px;"></p>
-            <div class="horizontal-timeline" id="cert-timeline">
-                <div class="cert-item" data-cert="github-foundations">
-                    <span class="cert-date">Nov 2024</span>
-                    <h3>GitHub Foundations</h3>
-                    <p>Digi Club</p>
-                </div>
-                <div class="cert-item" data-cert="ethical-hacking">
-                    <span class="cert-date">Feb 2025</span>
-                    <h3>Ethical Hacking</h3>
-                    <p>SparkSec Club</p>
-                </div>
-                <div class="cert-item" data-cert="prompt-engineering">
-                    <span class="cert-date">Nov 2024</span>
-                    <h3>Prompt Engineering</h3>
-                    <p>IAMAI</p>
-                </div>
-                <div class="cert-item" data-cert="python-ds">
-                    <span class="cert-date">Jun 2022</span>
-                    <h3>Python for Data Structures</h3>
-                    <p>SoloLearn</p>
-                </div>
-                <div class="cert-item" data-cert="python-beginners">
-                    <span class="cert-date">Feb 2022</span>
-                    <h3>Python for Beginners</h3>
-                    <p>SoloLearn</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Modal -->
-    <div id="project-modal" class="modal">
-        <div class="modal-content project-modal-content">
-            <span class="close-modal">&times;</span>
-            <div class="modal-body project-modal-body two-column">
-                <!-- Left Side: Gallery -->
-                <div class="modal-gallery-side">
-                    <div class="modal-main-image">
-                        <img id="project-modal-img" src="" alt="Project Preview">
-                        <video id="project-modal-video" controls style="display: none;"></video>
-                    </div>
-                    <div id="project-modal-grid" class="screenshot-grid"></div>
-                    <div id="project-modal-github" class="project-modal-github"></div>
-                </div>
-                <!-- Right Side: Info -->
-                <div class="modal-info-side">
-                    <h2 id="project-modal-title"></h2>
-                    <div id="project-modal-desc"></div>
-                    <div id="project-modal-tags" class="project-tags"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Certification Modal -->
-    <div id="cert-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <div class="modal-body">
-                <div class="modal-image-container">
-                    <img id="modal-img" src="" alt="Certification">
-                </div>
-                <div class="modal-info">
-                    <h2 id="modal-title"></h2>
-                    <h4 id="modal-subtitle"></h4>
-                    <p id="modal-desc"></p>
-                    <ul id="modal-learnings"></ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <section id="projects">
-        <div class="section-content">
-            <div class="section-tag" data-i18n="section_portfolio">Portfolio</div>
-            <h2 data-i18n="projects_header">Key Projects</h2>
-            <p class="section-subheader" data-i18n="projects_subheader"
-                style="color: #aaa; margin-top: -20px; margin-bottom: 20px;"></p>
-            <div class="grid">
-                <div class="project-card" data-project="sudoku"
-                    style="background-image: url('images/Projects-Screenshot/sudoku/main_page.png')">
-                    <div class="project-card-overlay"></div>
-                    <div class="project-card-content">
-                        <h3 data-i18n="proj_sudoku_title">Sudoku Game </h3>
-                        <p data-i18n="proj_sudoku_desc">This Sudoku game is a desktop application designed with a strong
-                            focus on core game logic, usability, and extensible architecture. It supports multiple
-                            difficulty levels with an adaptive hint system and visual assistance features to guide
-                            gameplay without reducing challenge. The game includes advanced interaction mechanisms such
-                            as pencil mode, undo/redo, and full progress persistence through a save/load system,
-                            allowing players to resume sessions at any time. A custom puzzle generator ensures unique,
-                            valid boards for each playthrough. Additional features such as bilingual support, dark/light
-                            themes, and audio feedback contribute to a polished user experience. The architecture is
-                            built to accommodate future extensions, with a coin-based progression system and settings
-                            panel currently planned for final integration.</p>
-
-                    </div>
-                </div>
-
-                <div class="project-card" data-project="matrix"
-                    style="background-image: url('images/Projects-Screenshot/Matrix_gui/main_page.png')">
-                    <div class="project-card-overlay"></div>
-                    <div class="project-card-content">
-                        <h3 data-i18n="proj_2_title">Linear Algebra Matrix Library</h3>
-                        <p data-i18n="proj_2_desc">Implemented a mathematical library manually without using NumPy.</p>
-                    </div>
-                </div>
-
-                <div class="project-card" data-project="ml"
-                    style="background-image: url('images/Projects-Screenshot/ml_comparaison/main_page.png')">
-                    <div class="project-card-overlay"></div>
-                    <div class="project-card-content">
-                        <h3 data-i18n="proj_3_title">Classification Models Analysis</h3>
-                        <p data-i18n="proj_3_desc">Performance comparison of various ML models using clinical datasets.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="project-card" data-project="parking"
-                    style="background-image: url('images/Projects-Screenshot/parking/main_page.png')">
-                    <div class="project-card-overlay"></div>
-                    <div class="project-card-content">
-                        <h3 data-i18n="proj_4_title">Smart Parking System</h3>
-                        <p data-i18n="proj_4_desc">An Arduino-based parking management system using dual IR sensors for
-                            accurate vehicle detection, servo-controlled barrier, and LCD display for real-time slot
-                            tracking.</p>
-                    </div>
-                </div>
-
-                <div class="project-card" data-project="evil_twin"
-                    style="background-image: url('images/Projects-Screenshot/evil_twin/main_page.png')">
-                    <div class="project-card-overlay"></div>
-                    <div class="project-card-content">
-                        <h3 data-i18n="proj_5_title">Evil Twin Attack Demo</h3>
-                        <p data-i18n="proj_5_desc">A cybersecurity demonstration of Man-in-the-Middle attacks using
-                            rogue WiFi access points to intercept network traffic and analyze security vulnerabilities.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="project-card" data-project="ecommerce"
-                    style="background-image: url('images/Projects-Screenshot/Custom%20E-commerce%20Storefront%20Cart%20System/responsive-frontend.png')">
-                    <div class="project-card-overlay"></div>
-                    <div class="project-card-content">
-                        <h3 data-i18n="proj_6_title">Custom E-commerce Cart System</h3>
-                        <p data-i18n="proj_6_desc">A responsive frontend e-commerce application utilizing a local mock API powered by localStorage.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="skills">
-        <div class="section-content">
-            <div class="section-tag" data-i18n="section_expertise">Expertise</div>
-            <h2 data-i18n="skills_header">Skills & Technologies</h2>
-            <p class="section-subheader" data-i18n="skills_subheader"
-                style="color: #aaa; margin-top: -20px; margin-bottom: 20px;"></p>
-            <div class="skills-wrapper">
-                <div class="skill-category">
-                    <h3 data-i18n="cat_programming">💻 Programming Languages</h3>
-                    <div class="skill-progress-item"><span>Java</span><span>85%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 85%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>Python</span><span>90%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>C/C++</span><span>80%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 80%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>SQL & PL/SQL</span><span>82%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 82%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>R & MATLAB</span><span>75%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 75%"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 data-i18n="cat_ai">🤖 AI & Machine Learning</h3>
-                    <div class="skill-progress-item"><span>Scikit-Learn</span><span>88%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 88%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>Pandas & NumPy</span><span>85%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 85%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>ML Algorithms</span><span>82%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 82%"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 data-i18n="cat_cybersecurity">🔒 Cybersecurity</h3>
-                    <div class="skill-progress-item"><span>Network Security</span><span>40%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 40%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>Kali Linux</span><span>70%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 70%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>Ethical Hacking</span><span>50%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 50%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>Wireshark</span><span>80%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 80%"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 data-i18n="cat_software">⚙️ Software Engineering</h3>
-                    <div class="skill-progress-item"><span>UML Design</span><span>85%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 85%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>Data Structures</span><span>88%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 88%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>Game Dev (SFML)</span><span>75%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 75%"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 data-i18n="cat_tools">🔧 Tools & Management</h3>
-                    <div class="skill-progress-item"><span>Git/GitHub</span><span>90%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>VS Code</span><span>95%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 95%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>Code::Blocks</span><span>88%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 88%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>ProjectLibre</span><span>75%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 75%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span>Enterprise Architect</span><span>78%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 78%"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 data-i18n="cat_soft_skills">🧠 Soft Skills</h3>
-                    <div class="skill-progress-item"><span data-i18n="skill_time">Time Management</span><span>90%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span data-i18n="skill_adapt">Adaptability</span><span>95%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 95%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span data-i18n="skill_lead">Leadership</span><span>85%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 85%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span data-i18n="skill_team">Teamwork</span><span>90%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-progress-item"><span data-i18n="skill_problem">Problem
-                            Solving</span><span>95%</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 95%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact">
-        <div class="section-content">
-            <div class="section-tag" data-i18n="section_contact">Get In Touch</div>
-            <h2 data-i18n="contact_header">Let's Connect</h2>
-            <p style="color: #ccc; margin-bottom: 30px;" data-i18n="contact_internship"></p>
-
-            <div class="cv-downloads" style="margin-bottom: 40px;">
-                <button onclick="window.downloadCV('en')" class="cta-button mini">
-                    📄 <span data-i18n="cv_en">Download CV (EN)</span>
+    <!-- Project dialog -->
+    <dialog class="dialog dialog-project" id="projectDialog" aria-labelledby="pdTitle">
+        <div class="dialog-inner">
+            <button class="dialog-close pressable" type="button" data-close aria-label="Close">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+            </button>
+            <div class="pd-media">
+                <button class="pd-main" id="pdMainBtn" type="button" aria-label="View image full size">
+                    <img id="pdMain" src="" alt="">
                 </button>
-                <button onclick="window.downloadCV('fr')" class="cta-button mini secondary">
-                    📄 <span data-i18n="cv_fr">Download CV (FR)</span>
-                </button>
+                <div class="pd-thumbs" id="pdThumbs"></div>
+                <div class="pd-facts">
+                    <ul class="tags" id="pdTags" translate="no"></ul>
+                    <p id="pdLinkWrap"></p>
+                </div>
             </div>
-
-            <div class="contact-grid">
-                <a href="mailto:yassine.hamdabenchekroun@eidia.ueuromed.org" class="contact-card">
-                    <h4 data-i18n="contact_email">Email</h4>
-                    <p>yassine.hamdabenchekroun@eidia.ueuromed.org</p>
-                </a>
-                <a href="https://www.linkedin.com/in/yassine-hamda-benchekroun-432b55298/" class="contact-card"
-                    target="_blank" rel="noopener noreferrer">
-                    <h4>LinkedIn</h4>
-                    <p>yassine-hamda-benchekroun</p>
-                </a>
-                <a href="https://github.com/Yassine-Benchekroun" class="contact-card" target="_blank"
-                    rel="noopener noreferrer">
-                    <h4>GitHub</h4>
-                    <p>Yassine-Benchekroun</p>
-                </a>
+            <div class="pd-text">
+                <h2 id="pdTitle"></h2>
+                <div class="prose pd-desc" id="pdDesc"></div>
             </div>
         </div>
-    </section>
-    </div>
+    </dialog>
 
-    <!-- Lightbox Modal -->
-    <div id="lightbox-modal" class="lightbox-modal">
-        <span class="lightbox-close">&times;</span>
-        <div class="lightbox-content-wrapper">
-            <button class="lightbox-nav prev" id="lightbox-prev">&#10094;</button>
-            <div class="lightbox-image-container">
-                <img id="lightbox-img" src="" alt="Full Screen Preview">
+    <!-- Certificate dialog -->
+    <dialog class="dialog dialog-cert" id="certDialog" aria-labelledby="cdTitle">
+        <div class="dialog-inner">
+            <button class="dialog-close pressable" type="button" data-close aria-label="Close">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+            </button>
+            <div class="cd-media">
+                <img class="cd-img" id="cdImg" src="" alt="">
             </div>
-            <button class="lightbox-nav next" id="lightbox-next">&#10095;</button>
+            <div class="cd-text">
+                <h2 id="cdTitle"></h2>
+                <p class="cd-meta" id="cdMeta"></p>
+                <p id="cdDesc"></p>
+                <h3 class="cd-sub" data-i18n="cert_covered">What it covered</h3>
+                <ul id="cdLearn"></ul>
+            </div>
         </div>
-        <div class="lightbox-controls">
-        </div>
-    </div>
+    </dialog>
 
-    <script src="portfolio3d.js"></script>
+    <!-- Lightbox -->
+    <dialog class="lightbox" id="lightbox" aria-label="Image viewer" data-i18n-aria="a11y_viewer">
+        <button class="lb-btn lb-close pressable" type="button" data-close aria-label="Close">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+        </button>
+        <button class="lb-btn lb-prev pressable" id="lbPrev" type="button" aria-label="Previous image">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+            </svg>
+        </button>
+        <img id="lbImg" src="" alt="">
+        <button class="lb-btn lb-next pressable" id="lbNext" type="button" aria-label="Next image">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+        <p class="lb-count" id="lbCount" aria-live="polite"></p>
+    </dialog>
+
+    <script src="main.js"></script>
+    <script src="network.js"></script>
+    <script src="effects.js"></script>
 </body>
 
 </html>

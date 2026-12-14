@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio website of Yassine Hamda Benchekroun, a third-year AI Engineering student at UEMF (Fez, Morocco) focused on machine learning and on building practical, full-stack applications.
+Personal portfolio website of Yassine Hamda Benchekroun, a fourth-year AI Engineering student at UEMF (Fez, Morocco) focused on machine learning and on building practical, full-stack applications.
 
 🔗 **Live site:** [yassine-benchekroun.github.io](https://yassine-benchekroun.github.io/)
 
